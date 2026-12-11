@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from livekit.wakeword import WakeWordModel
+from sirena.wakeword import WakeWordModel
 
 FIXTURE = Path(__file__).parent / "fixtures" / "streaming_tiny.onnx"
 
@@ -109,7 +109,7 @@ async def test_listener_streams_frames(monkeypatch: pytest.MonkeyPatch) -> None:
     import sys
     import types
 
-    from livekit.wakeword import WakeWordListener
+    from sirena.wakeword import WakeWordListener
 
     calls: list[int] = []
 

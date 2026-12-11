@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from livekit.wakeword_train.config import WakeWordConfig
+from sirena.wakeword_train.config import WakeWordConfig
 
 
 @pytest.fixture

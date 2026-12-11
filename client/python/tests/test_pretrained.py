@@ -1,4 +1,4 @@
-"""The shipped hey_livekit model on the reference clips shared with the Swift tests."""
+"""The shipped hey_sirena model on the reference clips shared with the Swift tests."""
 
 from __future__ import annotations
 
@@ -9,10 +9,10 @@ import numpy as np
 import pytest
 from onnxruntime import SessionOptions
 
-from livekit.wakeword import WakeWordModel
-from livekit.wakeword.model import DISABLE_KLEIDIAI, session_options
+from sirena.wakeword import WakeWordModel
+from sirena.wakeword.model import DISABLE_KLEIDIAI, session_options
 
-MODEL = Path(__file__).resolve().parents[3] / "models" / "hey_livekit.onnx"
+MODEL = Path(__file__).resolve().parents[3] / "models" / "hey_sirena.onnx"
 FIXTURES = Path(__file__).parent / "fixtures"
 THRESHOLD = 0.5
 
@@ -29,11 +29,11 @@ def model() -> WakeWordModel:
 
 
 def test_positive_clip_detected(model: WakeWordModel) -> None:
-    assert model.predict_clip(clip("positive.wav"))["hey_livekit"] >= THRESHOLD
+    assert model.predict_clip(clip("positive.wav"))["hey_sirena"] >= THRESHOLD
 
 
 def test_negative_clip_rejected(model: WakeWordModel) -> None:
-    assert model.predict_clip(clip("negative.wav"))["hey_livekit"] < THRESHOLD
+    assert model.predict_clip(clip("negative.wav"))["hey_sirena"] < THRESHOLD
 
 
 @pytest.mark.parametrize("rate", [44100, 48000])
@@ -44,9 +44,9 @@ def test_other_sample_rates(rate: int) -> None:
     upsampled = np.interp(np.arange(n) * 16000 / rate, np.arange(len(audio)), audio)
     model = WakeWordModel(models=[MODEL], sample_rate=rate)
     assert model.sample_rate == rate
-    score = model.predict_clip(upsampled.astype(np.float32))["hey_livekit"]
+    score = model.predict_clip(upsampled.astype(np.float32))["hey_sirena"]
     assert score >= THRESHOLD
-    native = WakeWordModel(models=[MODEL]).predict_clip(audio)["hey_livekit"]
+    native = WakeWordModel(models=[MODEL]).predict_clip(audio)["hey_sirena"]
     assert score == pytest.approx(native, abs=0.05)
 
 
@@ -55,7 +55,7 @@ def test_caller_options_are_kept() -> None:
     options.intra_op_num_threads = 1
     model = WakeWordModel(models=[MODEL], sess_options=options)
     assert options.intra_op_num_threads == 1
-    assert model.predict_clip(clip("positive.wav"))["hey_livekit"] >= THRESHOLD
+    assert model.predict_clip(clip("positive.wav"))["hey_sirena"] >= THRESHOLD
 
 
 def test_caller_can_opt_back_in() -> None:

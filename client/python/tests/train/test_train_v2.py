@@ -8,9 +8,9 @@ import pytest
 torch = pytest.importorskip("torch")
 pytest.importorskip("librosa")
 
-from livekit.wakeword import WakeWordModel  # noqa: E402
-from livekit.wakeword_train.export import calibrate, export_streaming  # noqa: E402
-from livekit.wakeword_train.nn import FRAME, Detector, Encoder, Head  # noqa: E402
+from sirena.wakeword import WakeWordModel  # noqa: E402
+from sirena.wakeword_train.export import calibrate, export_streaming  # noqa: E402
+from sirena.wakeword_train.nn import FRAME, Detector, Encoder, Head  # noqa: E402
 
 
 def _tiny() -> Detector:
@@ -63,7 +63,7 @@ def test_runtime_warm_up_reaches_the_warm_state(tmp_path) -> None:
     """State is plain inputs; zeros + 2 s of silence (what every runtime does) is `warm_state`."""
     import onnx
 
-    from livekit.wakeword_train.export import STATE_NAMES, StreamingConformerDetector, warm_state
+    from sirena.wakeword_train.export import STATE_NAMES, StreamingConformerDetector, warm_state
 
     det = _tiny()
     path = export_streaming(det, tmp_path / "ww.onnx")
@@ -99,9 +99,9 @@ def test_export_runs_in_tract(tmp_path) -> None:
 
 
 def test_natural_positives_only_for_dictionary_words() -> None:
-    from livekit.wakeword_train.pipeline import natural_positives_help
+    from sirena.wakeword_train.pipeline import natural_positives_help
 
     assert natural_positives_help("hey jarvis")
     assert natural_positives_help("Computer")
-    assert not natural_positives_help("hey livekit")
-    assert natural_positives_help("hola livekit", language="es")
+    assert not natural_positives_help("hey zork")
+    assert natural_positives_help("hola sirena", language="es")

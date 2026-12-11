@@ -4,19 +4,19 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-livekit-wakeword v2: type a wake word, get a streaming model. Training adapts pretrained encoders
-(standard and micro; downloaded from the GitHub release by `setup`, or `LIVEKIT_WAKEWORD_ENCODERS`) to the phrase and
-fine-tunes them on speech generated with livekit-wakeword-bench. Two tiers: standard (streaming
+sirena-wakeword v2: type a wake word, get a streaming model. Training adapts pretrained encoders
+(standard and micro; downloaded from the GitHub release by `setup`, or `SIRENA_WAKEWORD_ENCODERS`) to the phrase and
+fine-tunes them on local speech. It does not call a cloud TTS API. Two tiers: standard (streaming
 ONNX) and micro (int8 TFLite).
 
 ## Layout
 
-- One Python package, `livekit-wakeword` (root `pyproject.toml`), from `client/python/src`:
-  `livekit.wakeword` (detection) and `livekit.wakeword_train` (training, the `train` extra).
-- **`client/python/`**: `src/livekit/wakeword` (Python 3.11+, numpy + onnxruntime only):
+- One Python package, `sirena-wakeword` (root `pyproject.toml`), from `client/python/src`:
+  `sirena.wakeword` (detection) and `sirena.wakeword_train` (training, the `train` extra).
+- **`client/python/`**: `src/sirena/wakeword` (Python 3.11+, numpy + onnxruntime only):
   `WakeWordModel` (`predict()` streams, `predict_clip()`), `WakeWordListener`, and the
-  `livekit-wakeword` CLI entry point (`_cli.py`, which explains a missing extra).
-  `src/livekit/wakeword_train` (the `train` extra, Python 3.12+): `config.py` (`WakeWordConfig`),
+  `sirena-wakeword` CLI entry point (`_cli.py`, which explains a missing extra).
+  `src/sirena/wakeword_train` (the `train` extra, Python 3.12+): `config.py` (`WakeWordConfig`),
   `pipeline.py` (`run_setup`, `run_train`, `run_eval`), `cli.py`; internals: `encoders.py` (load,
   `bake(phrase)` -> plain `Detector`), `nn.py`, `loop.py`, `data.py`, `augment.py`, `export.py`
   (streaming ONNX; state is plain inputs, runtimes zero it and warm up on 2 s of silence),
@@ -24,9 +24,9 @@ ONNX) and micro (int8 TFLite).
   and `tests/train/` (trainer). Guides: `README.md` (client), `TRAINING.md` (trainer).
 - **`client/swift/`**: Swift package sources and tests (manifest: root `Package.swift`), `Example/`
   SwiftUI demo.
-- **`client/esp32/`**: ESP-IDF component `livekit_wakeword/` (the only copy of the C front end and
+- **`client/esp32/`**: ESP-IDF component `sirena_wakeword/` (the only copy of the C front end and
   TFLM wrapper), `examples/`, `tools/` (host test, front-end CLI, table generator).
-- **`models/`**: hey livekit standard + micro, used by tests and examples.
+- **`models/`**: hey sirena standard + micro, used by tests and examples.
 - Root `pyproject.toml` is the package plus the dev tools and ruff/mypy/pytest config.
 
 ## Commands
@@ -37,16 +37,16 @@ ONNX) and micro (int8 TFLite).
 uv sync --extra tflite                           # everything (tflite includes train)
 uv run pytest                                    # client + trainer tests
 uv run ruff check . && uv run ruff format .
-uv run mypy -p livekit.wakeword -p livekit.wakeword_train
+uv run mypy -p sirena.wakeword -p sirena.wakeword_train
 swift test                                       # Swift client
-uv run livekit-wakeword setup|train|eval|listen  # the CLI
+uv run sirena-wakeword setup|train|eval|listen  # the CLI
 ```
 
 ## Key design decisions
 
 - Exported models are plain detectors: the phrase conditioning is folded into weights at `bake`,
   so runtimes never see the text encoder.
-- Data generation goes only through livekit-wakeword-bench (no in-repo TTS).
+- Cloud TTS is not used. New clips come from the local voices in `selected-voices.md`.
 - Formats: standard is ONNX (onnxruntime in Python/Swift, pure-Rust tract in the Rust SDK; the
   trainer's tests check exports load in tract), micro is int8 TFLite (TFLite Micro).
 - No v1 compatibility: clients load streaming models only.
@@ -63,7 +63,7 @@ uv run livekit-wakeword setup|train|eval|listen  # the CLI
     pre-releases), include the automatically generated changelog, and attach the ready-made
     models (`*.onnx`, `*_micro.tflite`) and `NOTICE`
   - The tag triggers `.github/workflows/publish.yml`: it checks the tag matches the package
-    version and publishes `livekit-wakeword` to PyPI; Swift Package Manager picks up the tag
+    version and publishes `sirena-wakeword` to PyPI; Swift Package Manager picks up the tag
 - The pretrained encoders (`encoders.tar.gz`) live on the release named in
   `encoders.ENCODERS_RELEASE`; only a new encoder needs a new asset there (and a new sha256),
   and the tarball must include `NOTICE`

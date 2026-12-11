@@ -10,12 +10,12 @@
 		05719E94681D8D5B0FD8FA1D /* WakewordEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8206EA4B0BBC90A47E5F1C9 /* WakewordEngine.swift */; };
 		2D2EB5EBD8427B3971F0EDB4 /* WakewordDemoApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 531722556659D603FBDBF80C /* WakewordDemoApp.swift */; };
 		5F662C664E3FA009C4050852 /* WakewordDemoApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 531722556659D603FBDBF80C /* WakewordDemoApp.swift */; };
-		64253D7B3BAD5CC68FFEB2D9 /* LiveKitWakeWord in Frameworks */ = {isa = PBXBuildFile; productRef = 7542EDD0A29839D1BA0181E3 /* LiveKitWakeWord */; };
-		8696DB4A2BC5CA4CB27AF405 /* hey_livekit.onnx in Resources */ = {isa = PBXBuildFile; fileRef = E21131482596097F6DCF52DD /* hey_livekit.onnx */; };
+		64253D7B3BAD5CC68FFEB2D9 /* SirenaWakeWord in Frameworks */ = {isa = PBXBuildFile; productRef = 7542EDD0A29839D1BA0181E3 /* SirenaWakeWord */; };
+		8696DB4A2BC5CA4CB27AF405 /* hey_sirena.onnx in Resources */ = {isa = PBXBuildFile; fileRef = E21131482596097F6DCF52DD /* hey_sirena.onnx */; };
 		9CBF8B77A9DD9144D0264E3A /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29F11384EFE2A90A31C81C71 /* ContentView.swift */; };
-		9D683EF826234BA2BFF1C4D0 /* LiveKitWakeWord in Frameworks */ = {isa = PBXBuildFile; productRef = FC8CD48474B8BE598F34F344 /* LiveKitWakeWord */; };
+		9D683EF826234BA2BFF1C4D0 /* SirenaWakeWord in Frameworks */ = {isa = PBXBuildFile; productRef = FC8CD48474B8BE598F34F344 /* SirenaWakeWord */; };
 		A9B4BB43E681AFBEF7B04849 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29F11384EFE2A90A31C81C71 /* ContentView.swift */; };
-		E2B02B5C115E6A8C7CEE24AC /* hey_livekit.onnx in Resources */ = {isa = PBXBuildFile; fileRef = E21131482596097F6DCF52DD /* hey_livekit.onnx */; };
+		E2B02B5C115E6A8C7CEE24AC /* hey_sirena.onnx in Resources */ = {isa = PBXBuildFile; fileRef = E21131482596097F6DCF52DD /* hey_sirena.onnx */; };
 		E744FEFF88D8F21580E29A4B /* WakewordEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8206EA4B0BBC90A47E5F1C9 /* WakewordEngine.swift */; };
 /* End PBXBuildFile section */
 
@@ -26,7 +26,7 @@
 		9FE13A6A9757223829FD8591 /* swift */ = {isa = PBXFileReference; lastKnownFileType = folder; name = swift; path = ../../..; sourceTree = SOURCE_ROOT; };
 		C8206EA4B0BBC90A47E5F1C9 /* WakewordEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WakewordEngine.swift; sourceTree = "<group>"; };
 		DB0F77E741E377746B89C9C5 /* WakewordDemoMac.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = WakewordDemoMac.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		E21131482596097F6DCF52DD /* hey_livekit.onnx */ = {isa = PBXFileReference; path = hey_livekit.onnx; sourceTree = "<group>"; };
+		E21131482596097F6DCF52DD /* hey_sirena.onnx */ = {isa = PBXFileReference; path = hey_sirena.onnx; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -34,7 +34,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				9D683EF826234BA2BFF1C4D0 /* LiveKitWakeWord in Frameworks */,
+				9D683EF826234BA2BFF1C4D0 /* SirenaWakeWord in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -42,7 +42,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				64253D7B3BAD5CC68FFEB2D9 /* LiveKitWakeWord in Frameworks */,
+				64253D7B3BAD5CC68FFEB2D9 /* SirenaWakeWord in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -52,7 +52,7 @@
 		432C23A1F68BF143066C7230 /* Resources */ = {
 			isa = PBXGroup;
 			children = (
-				E21131482596097F6DCF52DD /* hey_livekit.onnx */,
+				E21131482596097F6DCF52DD /* hey_sirena.onnx */,
 			);
 			path = ../../../../models;
 			sourceTree = "<group>";
@@ -111,7 +111,7 @@
 			);
 			name = WakewordDemo;
 			packageProductDependencies = (
-				FC8CD48474B8BE598F34F344 /* LiveKitWakeWord */,
+				FC8CD48474B8BE598F34F344 /* SirenaWakeWord */,
 			);
 			productName = WakewordDemo;
 			productReference = 6144737F06FDEECB4D48D018 /* WakewordDemo.app */;
@@ -131,7 +131,7 @@
 			);
 			name = WakewordDemoMac;
 			packageProductDependencies = (
-				7542EDD0A29839D1BA0181E3 /* LiveKitWakeWord */,
+				7542EDD0A29839D1BA0181E3 /* SirenaWakeWord */,
 			);
 			productName = WakewordDemoMac;
 			productReference = DB0F77E741E377746B89C9C5 /* WakewordDemoMac.app */;
@@ -176,7 +176,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				E2B02B5C115E6A8C7CEE24AC /* hey_livekit.onnx in Resources */,
+				E2B02B5C115E6A8C7CEE24AC /* hey_sirena.onnx in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -184,7 +184,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				8696DB4A2BC5CA4CB27AF405 /* hey_livekit.onnx in Resources */,
+				8696DB4A2BC5CA4CB27AF405 /* hey_sirena.onnx in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -228,7 +228,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				PRODUCT_BUNDLE_IDENTIFIER = io.livekit.example.WakewordDemoMac;
+				PRODUCT_BUNDLE_IDENTIFIER = io.sirena.example.WakewordDemoMac;
 				PRODUCT_NAME = WakewordDemo;
 				SDKROOT = macosx;
 			};
@@ -311,7 +311,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = io.livekit.example.WakewordDemo;
+				PRODUCT_BUNDLE_IDENTIFIER = io.sirena.example.WakewordDemo;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
@@ -331,7 +331,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				PRODUCT_BUNDLE_IDENTIFIER = io.livekit.example.WakewordDemoMac;
+				PRODUCT_BUNDLE_IDENTIFIER = io.sirena.example.WakewordDemoMac;
 				PRODUCT_NAME = WakewordDemo;
 				SDKROOT = macosx;
 			};
@@ -349,7 +349,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = io.livekit.example.WakewordDemo;
+				PRODUCT_BUNDLE_IDENTIFIER = io.sirena.example.WakewordDemo;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
@@ -453,13 +453,13 @@
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		7542EDD0A29839D1BA0181E3 /* LiveKitWakeWord */ = {
+		7542EDD0A29839D1BA0181E3 /* SirenaWakeWord */ = {
 			isa = XCSwiftPackageProductDependency;
-			productName = LiveKitWakeWord;
+			productName = SirenaWakeWord;
 		};
-		FC8CD48474B8BE598F34F344 /* LiveKitWakeWord */ = {
+		FC8CD48474B8BE598F34F344 /* SirenaWakeWord */ = {
 			isa = XCSwiftPackageProductDependency;
-			productName = LiveKitWakeWord;
+			productName = SirenaWakeWord;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

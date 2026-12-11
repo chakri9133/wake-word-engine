@@ -1,20 +1,20 @@
-# Training (`livekit-wakeword[train]`)
+# Training (`sirena-wakeword[train]`)
 
 Setup (credentials, install) is in the [main README](../../README.md#train-a-wake-word).
 
 ```bash
-livekit-wakeword setup --wakeword "hey livekit" --eval
-livekit-wakeword train --wakeword "hey livekit" --type standard  # or --type micro
-livekit-wakeword eval --wakeword "hey livekit"
+sirena-wakeword setup --wakeword "hey sirena" --eval
+sirena-wakeword train --wakeword "hey sirena" --type standard  # or --type micro
+sirena-wakeword eval --wakeword "hey sirena"
 ```
 
 or, in Python:
 
 ```python
-from livekit.wakeword_train import WakeWordConfig, run_eval, run_setup, run_train
+from sirena.wakeword_train import WakeWordConfig, run_eval, run_setup, run_train
 
 if __name__ == "__main__":  # required: training starts worker processes (spawned on macOS)
-    config = WakeWordConfig(wakeword="hey livekit")
+    config = WakeWordConfig(wakeword="hey sirena")
     run_setup(config, eval=True)
     model = run_train(config, type="standard")  # or "micro"
     print(run_eval(config, model)["score"])
@@ -22,22 +22,19 @@ if __name__ == "__main__":  # required: training starts worker processes (spawne
 
 ## What each step does
 
-1. **`setup`** checks the environment (Python 3.12+, LiveKit credentials, disk), downloads the
+1. **`setup`** checks the environment (Python 3.12+, disk) and does not call a cloud API. It downloads the
    pretrained encoders once (37 MB, checksum verified, cached under
-   `~/.cache/livekit-wakeword/encoders`), writes the default config `<name>.yaml` if there is
-   none, and generates speech for the phrase with
-   [livekit-wakeword-bench](https://github.com/livekit/wakeword-bench) through LiveKit Inference
-   TTS: the phrase in many voices, close-sounding confusables and everyday sentences. It is
-   cached under `~/.cache/livekit-wakeword/datasets/<name>` (or `data_dir`). Later runs reuse it
-   when clip counts match; changing the counts regenerates the affected training sets.
-   `--eval` also generates the held-out test set.
-2. **`train --type standard`** adapts the pretrained encoder `livekit-wakeword-encoder-standard`
+   `~/.cache/sirena-wakeword/encoders`), writes the default config `<name>.yaml` if there is
+   none. It does not call a cloud TTS API. Speech has to be local clips, using the selected
+   voices at speed 1.00, pitch 0.0 and tone Natural. Datasets that are already on disk stay
+   cached under `~/.cache/sirena-wakeword/datasets/<name>` (or `data_dir`).
+2. **`train --type standard`** adapts the pretrained encoder `sirena-wakeword-encoder-standard`
    to the phrase, fine-tunes it on the generated speech (background speech streamed from public
    datasets, on-the-fly noise, reverberation, codec and microphone augmentation, quiet input
    and party scenes with several people talking included), calibrates it on held-out speech and on speech-free noise so a score of 0.5 means
    about `target_fpph` (default 0.5) false alarms per hour in both, and exports `<name>.onnx`: one
    stateful streaming model for the [clients](..).
-3. **`train --type micro`** does the same from `livekit-wakeword-encoder-micro`, with the phrase's
+3. **`train --type micro`** does the same from `sirena-wakeword-encoder-micro`, with the phrase's
    standard model as its teacher (trained first if it does not exist), and exports
    `<name>_micro.tflite` (int8; needs the `tflite` extra) plus
    `<name>_micro.onnx`, for the [ESP32 client](../esp32).
@@ -51,7 +48,7 @@ if __name__ == "__main__":  # required: training starts worker processes (spawne
 
 Use `--wakeword` (or `-w`) to select the phrase for `setup`, `train` and `eval`. Run these commands
 from the same directory so they can find the settings saved by `setup`. Each command has
-`--help`, for example `livekit-wakeword train --help`.
+`--help`, for example `sirena-wakeword train --help`.
 
 | Command | Option | Behavior |
 |---|---|---|
@@ -74,10 +71,10 @@ from the same directory so they can find the settings saved by `setup`. Each com
 For example, generate four times the default training speech and write the model to `./models`:
 
 ```bash
-livekit-wakeword setup --wakeword "hey robot" --clips 4 --eval
-livekit-wakeword train --wakeword "hey robot" --out ./models
-livekit-wakeword eval --wakeword "hey robot" --model ./models/hey_robot.onnx
-uvx --from "livekit-wakeword[listener]" livekit-wakeword listen ./models/hey_robot.onnx
+sirena-wakeword setup --wakeword "hey robot" --clips 4 --eval
+sirena-wakeword train --wakeword "hey robot" --out ./models
+sirena-wakeword eval --wakeword "hey robot" --model ./models/hey_robot.onnx
+uvx --from "sirena-wakeword[listener]" sirena-wakeword listen ./models/hey_robot.onnx
 ```
 
 `--clips 4` sets `n_positive` to 2,000, `n_confusable` to 2,000 and `n_sentence` to 600, four times
@@ -109,7 +106,7 @@ same directory without additional flags.
 |---|---|---|
 | `language` | `en` | TTS voices; phrases can be in any language and script |
 | `pronunciations` | none | ARPAbet for English words outside the dictionary, e.g. `zork: Z AO1 R K` (`setup --pronounce`) |
-| `plan` / `concurrency` | `build` / none | LiveKit plan sets concurrent TTS requests (build 5, ship 20, scale 50); `concurrency` overrides it |
+| `plan` / `concurrency` | `build` / none | Sirena plan sets concurrent TTS requests (build 5, ship 20, scale 50); `concurrency` overrides it |
 | `n_positive`, `n_confusable`, `n_sentence` | 500, 500, 150 | generated clips per category (`--clips` scales all three; `n_positive` doubles for phrases with no plain-text positives, e.g. brand names) |
 | `steps`, `micro_steps` | 5000, 5000 | fine-tuning steps |
 | `target_fpph` | 0.5 | calibration target in false alarms per hour at score 0.5; measured rates can differ on other audio |
@@ -128,8 +125,7 @@ about 36 minutes after the same speech generation, and a micro model about 1.5 h
 
 ## Requirements
 
-- A CUDA GPU or an Apple silicon Mac, and LiveKit credentials (`LIVEKIT_URL`, `LIVEKIT_API_KEY`, `LIVEKIT_API_SECRET`;
-  see [Get LiveKit credentials](../../README.md#train-a-wake-word)).
-- Python 3.12+ for dataset generation (`livekit-wakeword-bench`).
+- A CUDA GPU or an Apple silicon Mac. No cloud account and no API key.
+- Python 3.12+ to prepare a dataset.
 - Network access for the one-time encoder download from the GitHub release. To use your own copy
-  instead, point `LIVEKIT_WAKEWORD_ENCODERS` at a directory with `standard/` and `micro/`.
+  instead, point `SIRENA_WAKEWORD_ENCODERS` at a directory with `standard/` and `micro/`.

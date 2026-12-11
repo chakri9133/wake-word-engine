@@ -1,5 +1,5 @@
 version = 1
-revision = 5
+revision = 3
 requires-python = ">=3.11"
 resolution-markers = [
     "python_full_version >= '3.15' and sys_platform == 'win32'",
@@ -1773,118 +1773,6 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/e0/fe/7020798cb6c2e35bdb688187e2205e320c0745c9e6ad2700a7644c6e61ff/livekit_protocol-1.1.29.tar.gz", hash = "sha256:879c63bff6a0ece5dcc94ba1a9cc4e79ce43897d676369d797d30e1f7444ddd9", size = 132938, upload-time = "2026-10-26T20:45:58.548Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/8a/22/449d1d09e2d31458b559f63cd64a417bdf18c588d03dd75785dc10b0df9f/livekit_protocol-1.1.29-py3-none-any.whl", hash = "sha256:0721b54cb2745fa536fc2b1ae4fc74d7dab3ce0bdfb0dd579f89cc799928fe2b", size = 160814, upload-time = "2026-10-26T20:45:56.899Z" },
-]
-
-[[package]]
-name = "livekit-wakeword"
-version = "2.1.0"
-source = { editable = "." }
-dependencies = [
-    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
-    { name = "numpy", version = "2.5.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
-    { name = "onnxruntime" },
-]
-
-[package.optional-dependencies]
-listener = [
-    { name = "pyaudio" },
-]
-tflite = [
-    { name = "ai-edge-litert" },
-    { name = "huggingface-hub" },
-    { name = "librosa", version = "0.11.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
-    { name = "librosa", version = "1.0.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
-    { name = "livekit-wakeword-bench", marker = "python_full_version >= '3.12'" },
-    { name = "onnx" },
-    { name = "onnx-graphsurgeon" },
-    { name = "onnx2tf" },
-    { name = "onnxsim" },
-    { name = "pronouncing" },
-    { name = "psutil" },
-    { name = "pyarrow" },
-    { name = "pydantic" },
-    { name = "pyyaml" },
-    { name = "rich" },
-    { name = "safetensors" },
-    { name = "setuptools" },
-    { name = "sng4onnx" },
-    { name = "soundfile" },
-    { name = "soxr" },
-    { name = "tensorflow" },
-    { name = "tf-keras" },
-    { name = "torch" },
-    { name = "torchaudio" },
-    { name = "typer" },
-]
-train = [
-    { name = "huggingface-hub" },
-    { name = "librosa", version = "0.11.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
-    { name = "librosa", version = "1.0.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
-    { name = "livekit-wakeword-bench", marker = "python_full_version >= '3.12'" },
-    { name = "onnx" },
-    { name = "pronouncing" },
-    { name = "pyarrow" },
-    { name = "pydantic" },
-    { name = "pyyaml" },
-    { name = "rich" },
-    { name = "safetensors" },
-    { name = "setuptools" },
-    { name = "soundfile" },
-    { name = "soxr" },
-    { name = "torch" },
-    { name = "torchaudio" },
-    { name = "typer" },
-]
-
-[package.dev-dependencies]
-dev = [
-    { name = "mypy" },
-    { name = "pytest" },
-    { name = "pytest-asyncio" },
-    { name = "ruff" },
-    { name = "tract" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "ai-edge-litert", marker = "extra == 'tflite'", specifier = ">=1.0" },
-    { name = "huggingface-hub", marker = "extra == 'train'", specifier = ">=0.20" },
-    { name = "librosa", marker = "extra == 'train'", specifier = ">=0.10" },
-    { name = "livekit-wakeword", extras = ["train"], marker = "extra == 'tflite'" },
-    { name = "livekit-wakeword-bench", marker = "python_full_version >= '3.12' and extra == 'train'", specifier = ">=0.1.1" },
-    { name = "numpy", specifier = ">=1.24" },
-    { name = "onnx", marker = "extra == 'train'", specifier = ">=1.15" },
-    { name = "onnx-graphsurgeon", marker = "extra == 'tflite'", specifier = ">=0.3.27" },
-    { name = "onnx2tf", marker = "extra == 'tflite'", specifier = ">=1.22" },
-    { name = "onnxruntime", specifier = ">=1.17" },
-    { name = "onnxsim", marker = "extra == 'tflite'", specifier = ">=0.4" },
-    { name = "pronouncing", marker = "extra == 'train'", specifier = ">=0.2" },
-    { name = "psutil", marker = "extra == 'tflite'", specifier = ">=5.9" },
-    { name = "pyarrow", marker = "extra == 'train'", specifier = ">=14" },
-    { name = "pyaudio", marker = "extra == 'listener'", specifier = ">=0.2.14" },
-    { name = "pydantic", marker = "extra == 'train'", specifier = ">=2.0" },
-    { name = "pyyaml", marker = "extra == 'train'", specifier = ">=6.0" },
-    { name = "rich", marker = "extra == 'train'", specifier = ">=13.0" },
-    { name = "safetensors", marker = "extra == 'train'", specifier = ">=0.4" },
-    { name = "setuptools", marker = "extra == 'train'", specifier = ">=84.1.0,<85" },
-    { name = "sng4onnx", marker = "extra == 'tflite'", specifier = ">=1.0.4" },
-    { name = "soundfile", marker = "extra == 'train'", specifier = ">=0.12" },
-    { name = "soxr", marker = "extra == 'train'", specifier = ">=0.3" },
-    { name = "tensorflow", marker = "extra == 'tflite'", specifier = ">=2.15" },
-    { name = "tf-keras", marker = "extra == 'tflite'", specifier = ">=2.15" },
-    { name = "torch", marker = "extra == 'train'", specifier = ">=2.5" },
-    { name = "torchaudio", marker = "extra == 'train'", specifier = ">=2.5" },
-    { name = "typer", marker = "extra == 'train'", specifier = ">=0.12" },
-]
-provides-extras = ["listener", "train", "tflite"]
-
-[package.metadata.requires-dev]
-dev = [
-    { name = "mypy", specifier = ">=1.8" },
-    { name = "pytest", specifier = ">=8.0" },
-    { name = "pytest-asyncio", specifier = ">=0.23" },
-    { name = "ruff", specifier = ">=0.4" },
-    { name = "tract", specifier = ">=0.22,<0.23" },
 ]
 
 [[package]]
@@ -4419,6 +4307,118 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/58/15/8b3609fd3830ef7b27b655beb4b4e9c62313a4e8da8c676e142cc210d58e/shellingham-1.5.4.tar.gz", hash = "sha256:8dbca0739d487e5bd35ab3ca4b36e11c4078f3a234bfce294b0a0291363404de", size = 10310, upload-time = "2023-10-24T04:13:40.426Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/e0/f9/0595336914c5619e5f28a1fb793285925a8cd4b432c9da0a987836c7f822/shellingham-1.5.4-py2.py3-none-any.whl", hash = "sha256:7ecfff8f2fd72616f7481040475a65b2bf8af90a56c89140852d1120324e8686", size = 9755, upload-time = "2023-10-24T04:13:38.866Z" },
+]
+
+[[package]]
+name = "sirena-wakeword"
+version = "2.1.0"
+source = { editable = "." }
+dependencies = [
+    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "numpy", version = "2.5.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
+    { name = "onnxruntime" },
+]
+
+[package.optional-dependencies]
+listener = [
+    { name = "pyaudio" },
+]
+tflite = [
+    { name = "ai-edge-litert" },
+    { name = "huggingface-hub" },
+    { name = "librosa", version = "0.11.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "librosa", version = "1.0.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
+    { name = "livekit-wakeword-bench", marker = "python_full_version >= '3.12'" },
+    { name = "onnx" },
+    { name = "onnx-graphsurgeon" },
+    { name = "onnx2tf" },
+    { name = "onnxsim" },
+    { name = "pronouncing" },
+    { name = "psutil" },
+    { name = "pyarrow" },
+    { name = "pydantic" },
+    { name = "pyyaml" },
+    { name = "rich" },
+    { name = "safetensors" },
+    { name = "setuptools" },
+    { name = "sng4onnx" },
+    { name = "soundfile" },
+    { name = "soxr" },
+    { name = "tensorflow" },
+    { name = "tf-keras" },
+    { name = "torch" },
+    { name = "torchaudio" },
+    { name = "typer" },
+]
+train = [
+    { name = "huggingface-hub" },
+    { name = "librosa", version = "0.11.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "librosa", version = "1.0.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
+    { name = "livekit-wakeword-bench", marker = "python_full_version >= '3.12'" },
+    { name = "onnx" },
+    { name = "pronouncing" },
+    { name = "pyarrow" },
+    { name = "pydantic" },
+    { name = "pyyaml" },
+    { name = "rich" },
+    { name = "safetensors" },
+    { name = "setuptools" },
+    { name = "soundfile" },
+    { name = "soxr" },
+    { name = "torch" },
+    { name = "torchaudio" },
+    { name = "typer" },
+]
+
+[package.dev-dependencies]
+dev = [
+    { name = "mypy" },
+    { name = "pytest" },
+    { name = "pytest-asyncio" },
+    { name = "ruff" },
+    { name = "tract" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "ai-edge-litert", marker = "extra == 'tflite'", specifier = ">=1.0" },
+    { name = "huggingface-hub", marker = "extra == 'train'", specifier = ">=0.20" },
+    { name = "librosa", marker = "extra == 'train'", specifier = ">=0.10" },
+    { name = "livekit-wakeword-bench", marker = "python_full_version >= '3.12' and extra == 'train'", specifier = ">=0.1.1" },
+    { name = "numpy", specifier = ">=1.24" },
+    { name = "onnx", marker = "extra == 'train'", specifier = ">=1.15" },
+    { name = "onnx-graphsurgeon", marker = "extra == 'tflite'", specifier = ">=0.3.27" },
+    { name = "onnx2tf", marker = "extra == 'tflite'", specifier = ">=1.22" },
+    { name = "onnxruntime", specifier = ">=1.17" },
+    { name = "onnxsim", marker = "extra == 'tflite'", specifier = ">=0.4" },
+    { name = "pronouncing", marker = "extra == 'train'", specifier = ">=0.2" },
+    { name = "psutil", marker = "extra == 'tflite'", specifier = ">=5.9" },
+    { name = "pyarrow", marker = "extra == 'train'", specifier = ">=14" },
+    { name = "pyaudio", marker = "extra == 'listener'", specifier = ">=0.2.14" },
+    { name = "pydantic", marker = "extra == 'train'", specifier = ">=2.0" },
+    { name = "pyyaml", marker = "extra == 'train'", specifier = ">=6.0" },
+    { name = "rich", marker = "extra == 'train'", specifier = ">=13.0" },
+    { name = "safetensors", marker = "extra == 'train'", specifier = ">=0.4" },
+    { name = "setuptools", marker = "extra == 'train'", specifier = ">=84.1.0,<85" },
+    { name = "sirena-wakeword", extras = ["train"], marker = "extra == 'tflite'" },
+    { name = "sng4onnx", marker = "extra == 'tflite'", specifier = ">=1.0.4" },
+    { name = "soundfile", marker = "extra == 'train'", specifier = ">=0.12" },
+    { name = "soxr", marker = "extra == 'train'", specifier = ">=0.3" },
+    { name = "tensorflow", marker = "extra == 'tflite'", specifier = ">=2.15" },
+    { name = "tf-keras", marker = "extra == 'tflite'", specifier = ">=2.15" },
+    { name = "torch", marker = "extra == 'train'", specifier = ">=2.5" },
+    { name = "torchaudio", marker = "extra == 'train'", specifier = ">=2.5" },
+    { name = "typer", marker = "extra == 'train'", specifier = ">=0.12" },
+]
+provides-extras = ["listener", "train", "tflite"]
+
+[package.metadata.requires-dev]
+dev = [
+    { name = "mypy", specifier = ">=1.8" },
+    { name = "pytest", specifier = ">=8.0" },
+    { name = "pytest-asyncio", specifier = ">=0.23" },
+    { name = "ruff", specifier = ">=0.4" },
+    { name = "tract", specifier = ">=0.22,<0.23" },
 ]
 
 [[package]]

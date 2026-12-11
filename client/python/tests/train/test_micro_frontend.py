@@ -8,7 +8,7 @@ import numpy as np
 import pytest
 import torch
 
-from livekit.wakeword_train.nn import FRAME, MEL_DEFAULT, MEL_LOW_FLOOR, LogMel
+from sirena.wakeword_train.nn import FRAME, MEL_DEFAULT, MEL_LOW_FLOOR, LogMel
 
 ESP32 = Path(__file__).resolve().parents[3] / "esp32"
 
@@ -29,7 +29,7 @@ def frontend_cli(tmp_path_factory: pytest.TempPathFactory) -> Path:
             "-o",
             str(exe),
             str(ESP32 / "tools/frontend_cli.c"),
-            str(ESP32 / "livekit_wakeword/src/lkww_frontend.c"),
+            str(ESP32 / "sirena_wakeword/src/lkww_frontend.c"),
             "-lm",
         ],
         check=True,

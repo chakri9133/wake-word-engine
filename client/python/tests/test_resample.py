@@ -5,7 +5,7 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-from livekit.wakeword._resample import Resampler
+from sirena.wakeword._resample import Resampler
 
 
 def tone(rate: int, hz: float, seconds: float = 2.0) -> np.ndarray:

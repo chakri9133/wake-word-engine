@@ -1,0 +1,12 @@
+wakeword: namaste
+language: en
+pronunciations:
+  namaste: N AA1 M AH0 S T EY1
+output_dir: .
+plan: build
+n_positive: 500
+n_confusable: 500
+n_sentence: 150
+steps: 5000
+micro_steps: 5000
+target_fpph: 0.5

@@ -4,8 +4,7 @@ Thanks for your interest in contributing!
 
 ## Before writing code
 
-If you'd like to contribute code, it's recommended to first discuss your idea on the
-[LiveKit Developer Community](https://community.livekit.io/c/robotics). This helps keep changes aligned with the LiveKit roadmap and avoids duplicated or unnecessary work.
+If you'd like to contribute code, describe the change before opening a large patch.
 
 ## Before you open a pull request
 
@@ -14,7 +13,7 @@ Please make sure your change passes all of the following:
 ```sh
 uv sync --extra tflite
 uv run ruff check . && uv run ruff format --check .           # lints and formatting
-uv run mypy -p livekit.wakeword -p livekit.wakeword_train     # types
+uv run mypy -p sirena.wakeword -p sirena.wakeword_train     # types
 uv run pytest                                                 # client + trainer tests
 swift test                                                    # Swift client (macOS)
 ```

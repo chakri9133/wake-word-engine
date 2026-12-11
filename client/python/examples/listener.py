@@ -3,9 +3,9 @@
 import asyncio
 from pathlib import Path
 
-from livekit.wakeword import WakeWordListener, WakeWordModel
+from sirena.wakeword import WakeWordListener, WakeWordModel
 
-model = WakeWordModel(models=[Path(__file__).parents[3] / "models" / "hey_livekit.onnx"])
+model = WakeWordModel(models=[Path(__file__).parents[3] / "models" / "hey_sirena.onnx"])
 
 
 async def main():

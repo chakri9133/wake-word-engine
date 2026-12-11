@@ -3,15 +3,15 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "livekit-wakeword"
+name = "sirena-wakeword"
 version = "2.1.0"
-description = "Type a wake word, get a streaming model: training and streaming detection for LiveKit wake word models"
+description = "Sirena Wake Word: train and run a wake word model entirely on this machine"
 readme = "README.md"
 requires-python = ">=3.11"
 license = "Apache-2.0"
-authors = [{ name = "LiveKit", email = "hello@livekit.io" }]
-keywords = ["wake-word", "keyword-spotting", "voice", "speech", "livekit", "onnx", "tflite"]
-# detection (livekit.wakeword) needs only these; training is the `train` extra
+authors = [{ name = "Sirena" }]
+keywords = ["wake-word", "keyword-spotting", "voice", "speech", "sirena", "onnx", "tflite"]
+# detection (sirena.wakeword) needs only these; training is the `train` extra
 dependencies = [
     "numpy>=1.24",
     "onnxruntime>=1.17",
@@ -19,8 +19,9 @@ dependencies = [
 
 [project.optional-dependencies]
 listener = ["pyaudio>=0.2.14"]
-train = [  # livekit.wakeword_train and the CLI (Python 3.12+: dataset generation)
-    "livekit-wakeword-bench>=0.1.1; python_version >= '3.12'",  # LiveKit Inference TTS
+train = [  # sirena.wakeword_train and the CLI (Python 3.12+: dataset generation)
+    # PyPI name of the clip reader. This project does not call LiveKit Inference.
+    "livekit-wakeword-bench>=0.1.1; python_version >= '3.12'",
     "torch>=2.5",
     "torchaudio>=2.5",
     "pydantic>=2.0",
@@ -36,9 +37,10 @@ train = [  # livekit.wakeword_train and the CLI (Python 3.12+: dataset generatio
     "setuptools>=84.1.0,<85",  # pronouncing imports pkg_resources
     "pyarrow>=14",
     "onnx>=1.15",
+    # qwen-tts pins transformers==4.57.3 and cannot share this environment.
 ]
 tflite = [  # micro models as int8 TFLite (without it, micro exports ONNX only)
-    "livekit-wakeword[train]",
+    "sirena-wakeword[train]",
     "onnx2tf>=1.22",
     "tensorflow>=2.15",
     "tf-keras>=2.15",
@@ -50,15 +52,11 @@ tflite = [  # micro models as int8 TFLite (without it, micro exports ONNX only)
 ]
 
 [project.scripts]
-livekit-wakeword = "livekit.wakeword._cli:main"
+sirena-wakeword = "sirena.wakeword._cli:main"
 
-[project.urls]
-Homepage = "https://github.com/livekit/livekit-wakeword"
-Issues = "https://github.com/livekit/livekit-wakeword/issues"
-
-# one distribution: the client (livekit.wakeword) and the trainer (livekit.wakeword_train)
+# one distribution: the client (sirena.wakeword) and the trainer (sirena.wakeword_train)
 [tool.hatch.build.targets.wheel]
-only-include = ["client/python/src/livekit"]
+only-include = ["client/python/src/sirena"]
 sources = ["client/python/src"]
 dev-mode-dirs = ["client/python/src"]
 
@@ -87,7 +85,7 @@ line-length = 100
 select = ["E", "F", "I", "UP"]
 
 [tool.ruff.lint.isort]
-known-first-party = ["livekit"]
+known-first-party = ["sirena"]
 
 [tool.mypy]
 python_version = "3.12"

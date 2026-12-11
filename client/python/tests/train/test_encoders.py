@@ -9,9 +9,9 @@ import pytest
 torch = pytest.importorskip("torch")
 pytest.importorskip("safetensors")
 
-from livekit.wakeword_train import encoders  # noqa: E402
-from livekit.wakeword_train.micro import MicroEncoder, MicroHead  # noqa: E402
-from livekit.wakeword_train.nn import FRAME, Detector, Encoder, Head  # noqa: E402
+from sirena.wakeword_train import encoders  # noqa: E402
+from sirena.wakeword_train.micro import MicroEncoder, MicroHead  # noqa: E402
+from sirena.wakeword_train.nn import FRAME, Detector, Encoder, Head  # noqa: E402
 
 
 def _tiny(tier: str) -> encoders.PretrainedEncoder:
@@ -78,7 +78,7 @@ def test_save_load_round_trip(tmp_path, monkeypatch, tier: str) -> None:
     pe = _tiny(tier)
     encoders.save_pretrained(pe, tmp_path / tier, tier)  # type: ignore[arg-type]
     monkeypatch.setattr(encoders, "build", lambda cfg: _tiny(str(cfg["tier"])))
-    monkeypatch.setenv("LIVEKIT_WAKEWORD_ENCODERS", str(tmp_path))
+    monkeypatch.setenv("SIRENA_WAKEWORD_ENCODERS", str(tmp_path))
     loaded = encoders.load_pretrained(tier)  # type: ignore[arg-type]
     for k, v in pe.state_dict().items():
         assert torch.equal(v, loaded.state_dict()[k]), k
@@ -118,8 +118,8 @@ def test_install_encoders_checks_the_tarball(tmp_path: Path) -> None:
 
 
 def test_encoder_dir_downloads_once(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.delenv("LIVEKIT_WAKEWORD_ENCODERS", raising=False)
-    monkeypatch.setattr("livekit.wakeword_train.config.CACHE", tmp_path / "cache")
+    monkeypatch.delenv("SIRENA_WAKEWORD_ENCODERS", raising=False)
+    monkeypatch.setattr("sirena.wakeword_train.config.CACHE", tmp_path / "cache")
     tb, sha = _tarball(tmp_path)
     calls: list[Path] = []
 
@@ -132,5 +132,5 @@ def test_encoder_dir_downloads_once(tmp_path: Path, monkeypatch: pytest.MonkeyPa
     assert d == tmp_path / "cache" / "encoders" / encoders.ENCODERS_RELEASE[1] / "standard"
     encoders.encoder_dir("micro")
     assert len(calls) == 1  # cached after the first download
-    monkeypatch.setenv("LIVEKIT_WAKEWORD_ENCODERS", str(tmp_path / "mine"))
+    monkeypatch.setenv("SIRENA_WAKEWORD_ENCODERS", str(tmp_path / "mine"))
     assert encoders.encoder_dir("micro") == tmp_path / "mine" / "micro"

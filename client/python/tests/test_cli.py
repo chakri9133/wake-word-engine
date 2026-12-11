@@ -1,4 +1,4 @@
-"""The `livekit-wakeword` entry point: `listen` runs without the trainer (the `train` extra)."""
+"""The `sirena-wakeword` entry point: `listen` runs without the trainer (the `train` extra)."""
 
 from __future__ import annotations
 
@@ -7,16 +7,16 @@ import types
 
 import pytest
 
-from livekit.wakeword._cli import main
+from sirena.wakeword._cli import main
 
 
 @pytest.fixture
 def no_trainer(monkeypatch: pytest.MonkeyPatch) -> None:
-    """Make `livekit.wakeword_train` unimportable, as in an install without the train extra."""
+    """Make `sirena.wakeword_train` unimportable, as in an install without the train extra."""
     for name in list(sys.modules):
-        if name.startswith("livekit.wakeword_train"):
+        if name.startswith("sirena.wakeword_train"):
             monkeypatch.delitem(sys.modules, name)
-    monkeypatch.setitem(sys.modules, "livekit.wakeword_train", None)
+    monkeypatch.setitem(sys.modules, "sirena.wakeword_train", None)
 
 
 @pytest.mark.usefixtures("no_trainer")

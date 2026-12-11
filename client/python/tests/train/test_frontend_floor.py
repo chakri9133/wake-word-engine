@@ -8,9 +8,9 @@ import pytest
 torch = pytest.importorskip("torch")
 pytest.importorskip("librosa")
 
-from livekit.wakeword_train.augment import AugConfig, _party, augment, robust_aug  # noqa: E402
-from livekit.wakeword_train.micro import host_mel  # noqa: E402
-from livekit.wakeword_train.nn import MEL_DEFAULT, MEL_LOW_FLOOR, LogMel  # noqa: E402
+from sirena.wakeword_train.augment import AugConfig, _party, augment, robust_aug  # noqa: E402
+from sirena.wakeword_train.micro import host_mel  # noqa: E402
+from sirena.wakeword_train.nn import MEL_DEFAULT, MEL_LOW_FLOOR, LogMel  # noqa: E402
 
 
 def test_old_checkpoints_keep_the_original_floor() -> None:

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Train a wake word — Sirena</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="https://sirenatech.com/" aria-label="Sirena Technologies">
+      <img src="/static/logo.png" alt="" width="887" height="469">
+    </a>
+    <nav class="top-nav" aria-label="Sirena">
+      <a href="https://sirenatech.com/">Home</a>
+      <a href="https://sirenatech.com/" aria-current="page">Wake word</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="mark">Wake word</p>
+      <h1>A phrase your robot can hear.</h1>
+      <p class="lede">Type the words. This machine speaks them in the accents you choose, trains a detector, and hands you the model in the format you need.</p>
+    </div>
+  </section>
+
+  <main class="sheet">
+    <div class="layout">
+      <form id="train-form" autocomplete="off">
+        <label class="field">
+          <span>Wake word</span>
+          <input id="wakeword" name="wakeword" type="text" maxlength="80" required placeholder="hey sirena" spellcheck="false">
+        </label>
+
+        <div class="field">
+          <span>Pronunciation</span>
+          <p class="spoken" id="pronunciation">Type a wake word and its pronunciation appears here.</p>
+        </div>
+
+        <fieldset class="field">
+          <legend>Accents</legend>
+          <div class="chips" role="group" aria-label="Accents">
+            <button type="button" class="chip" data-accent="Indian" aria-pressed="false">Indian</button>
+            <button type="button" class="chip" data-accent="UK" aria-pressed="false">UK</button>
+            <button type="button" class="chip" data-accent="US" aria-pressed="false">US</button>
+          </div>
+          <div class="add-row">
+            <input id="accent-text" type="text" maxlength="40" placeholder="Another accent, such as Irish" aria-label="Another accent, such as Irish">
+            <button type="button" id="add-accent" class="quiet">Add</button>
+          </div>
+          <ul id="custom-accents" class="custom-list"></ul>
+          <small>Pick one or more. US uses Aiden and UK uses Ryan. Indian and any accent you add are spoken by the full voice list. Clips are split evenly.</small>
+        </fieldset>
+
+        <fieldset class="field">
+          <legend>Model file</legend>
+          <div class="formats" role="group" aria-label="Model file">
+            <button type="button" class="format" data-format="standard" aria-pressed="true">
+              <strong>Standard ONNX</strong>
+              <span>A computer listens to the microphone and scores the phrase. This is the file the listener uses.</span>
+            </button>
+            <button type="button" class="format" data-format="micro-onnx" aria-pressed="false">
+              <strong>Micro ONNX</strong>
+              <span>A smaller model. The device turns sound into features, then this file scores them.</span>
+            </button>
+            <button type="button" class="format" data-format="micro-tflite" aria-pressed="false">
+              <strong>Micro TFLite</strong>
+              <span>The same small model as an integer file for an ESP32 or another microcontroller.</span>
+            </button>
+          </div>
+          <small id="format-note">Only the files you select are saved, each with a details file: the cutoff, the sliding window, the format, the quantization, and the clip counts. A small model is trained from the standard one, so that choice runs a second training pass. The standard file is included only when Standard ONNX is selected.</small>
+        </fieldset>
+
+        <label class="field">
+          <span>Wake-word clips</span>
+          <input id="samples" name="samples" type="number" min="0" max="2000" value="100" required>
+          <small id="plan">100 clips of the phrase, 100 similar-sounding clips, and 30 ordinary sentences.</small>
+        </label>
+
+        <div class="field">
+          <span id="clips-label">Your own recordings</span>
+          <label class="drop" for="clips">
+            <input id="clips" type="file" accept="audio/*,.wav,.flac,.ogg,.mp3,.m4a" multiple>
+            <strong>Choose audio files</strong>
+            <em>or drop them here</em>
+          </label>
+          <ul id="clip-list" class="clip-list"></ul>
+          <small>Optional. Say only the wake word, under 5 seconds. Wav, flac, or ogg. Mp3 works when ffmpeg is installed.</small>
+        </div>
+
+        <p id="form-error" class="form-error" hidden></p>
+        <button type="submit" class="go" id="submit">Train this wake word</button>
+      </form>
+
+      <aside class="meter" id="meter" aria-live="polite">
+        <img class="meter-nino" src="/static/nino.png" alt="">
+        <p class="meter-kicker" id="phase-label">Not started</p>
+        <p class="meter-num" id="meter-num">0<span>%</span></p>
+        <p class="meter-msg" id="meter-msg">Choose a wake word to begin.</p>
+
+        <div class="phase" id="phase-samples">
+          <div class="phase-top">
+            <span class="spin" aria-hidden="true"></span>
+            <span>Speaking clips</span>
+            <span class="phase-pct" id="samples-pct">0%</span>
+          </div>
+          <div class="track"><div class="fill" id="samples-fill"></div></div>
+        </div>
+        <div class="phase" id="phase-training">
+          <div class="phase-top">
+            <span class="spin" aria-hidden="true"></span>
+            <span>Training</span>
+            <span class="phase-pct" id="train-pct">0%</span>
+          </div>
+          <div class="track"><div class="fill" id="train-fill"></div></div>
+        </div>
+        <div class="phase is-active" id="phase-finish" hidden>
+          <div class="phase-top">
+            <span class="spin" aria-hidden="true"></span>
+            <span>Finishing the file</span>
+            <span class="phase-pct" id="finish-wait">0:00</span>
+          </div>
+          <p class="finish-note" id="finish-note">Training is at 100%. The threshold is being set and the file is being written.</p>
+        </div>
+
+        <div id="downloads" class="downloads" hidden></div>
+      </aside>
+    </div>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>

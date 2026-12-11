@@ -40,7 +40,7 @@ jobs:
             exit 1
           fi
 
-      # one wheel (and sdist) from client/python/src: livekit.wakeword and livekit.wakeword_train
+      # one wheel (and sdist) from client/python/src: sirena.wakeword and sirena.wakeword_train
       - name: Build package
         run: uv build
 
@@ -49,9 +49,7 @@ jobs:
           name: dist
           path: dist/
 
-  # Uses OIDC trusted publishing: no API key is stored in GitHub secrets.
-  # The trusted publisher at pypi.org is: repository livekit/livekit-wakeword,
-  # workflow publish.yml, environment pypi.
+  # Trusted publishing uses this repository's PyPI environment. No API key is stored here.
   publish:
     name: Publish to PyPI
     needs: build

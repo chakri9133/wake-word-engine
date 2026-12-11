@@ -5,17 +5,17 @@ provider by default). Models come from [training](../python/TRAINING.md) or the
 [release](../../README.md#models).
 
 ```swift
-.package(url: "https://github.com/livekit/livekit-wakeword", from: "2.1.0"),
+.package(path: "../.."),
 ```
 
 ```swift
-import LiveKitWakeWord
+import SirenaWakeWord
 
-let url = Bundle.main.url(forResource: "hey_livekit", withExtension: "onnx")!
+let url = Bundle.main.url(forResource: "hey_sirena", withExtension: "onnx")!
 let model = try WakeWordModel(models: [url], sampleRate: 16_000)  // any rate; resampled internally
 
 let scores = try model.predict(audioChunk)  // Int16 PCM as it arrives, any chunk size
-if (scores["hey_livekit"] ?? 0) > 0.5 { print("Wake word detected!") }
+if (scores["hey_sirena"] ?? 0) > 0.5 { print("Wake word detected!") }
 
 let listener = WakeWordListener(model: model, threshold: 0.5, debounce: 2.0)
 try await listener.start()

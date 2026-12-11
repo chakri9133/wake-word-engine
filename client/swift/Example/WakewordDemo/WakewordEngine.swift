@@ -1,4 +1,4 @@
-// Copyright 2026 LiveKit, Inc.
+// Copyright 2026 Sirena, Inc.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -14,7 +14,7 @@
 
 @preconcurrency import AVFoundation
 import Foundation
-import LiveKitWakeWord
+import SirenaWakeWord
 import SwiftUI
 
 enum ComputeBackend: String, CaseIterable, Identifiable, Sendable {
@@ -75,7 +75,7 @@ final class WakewordEngine: ObservableObject, @unchecked Sendable {
     // MARK: - Audio capture
 
     private var engine: AVAudioEngine?
-    private let workQueue = DispatchQueue(label: "io.livekit.wakeword.predict", qos: .userInteractive)
+    private let workQueue = DispatchQueue(label: "io.sirena.wakeword.predict", qos: .userInteractive)
 
     private let pendingLock = NSLock()
     private var pending: [Int16] = []
@@ -86,11 +86,11 @@ final class WakewordEngine: ObservableObject, @unchecked Sendable {
     // MARK: - Init
 
     init() throws {
-        guard let url = Bundle.main.url(forResource: "hey_livekit", withExtension: "onnx") else {
+        guard let url = Bundle.main.url(forResource: "hey_sirena", withExtension: "onnx") else {
             throw NSError(
                 domain: "WakewordEngine",
                 code: 1,
-                userInfo: [NSLocalizedDescriptionKey: "hey_livekit.onnx not found in app bundle"]
+                userInfo: [NSLocalizedDescriptionKey: "hey_sirena.onnx not found in app bundle"]
             )
         }
         self.classifierURLs = [url]

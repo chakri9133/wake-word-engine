@@ -2,7 +2,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-#include "../livekit_wakeword/src/lkww_micro.h"
+#include "../sirena_wakeword/src/lkww_micro.h"
 
 int main(int argc, char **argv) {
     lkww_frontend_t fe = {0};

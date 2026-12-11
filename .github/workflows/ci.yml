@@ -17,7 +17,7 @@ jobs:
       - run: uv python install 3.12
       - run: uv sync --extra train --frozen
       - run: uv run --no-sync ruff check . && uv run --no-sync ruff format --check .
-      - run: uv run --no-sync mypy -p livekit.wakeword -p livekit.wakeword_train
+      - run: uv run --no-sync mypy -p sirena.wakeword -p sirena.wakeword_train
       - run: uv run --no-sync pytest --tb=short -q
 
   # onnxruntime's arm64 kernels differ from x86 (KleidiAI); run the client on Apple silicon too, and the Swift package.

@@ -1,8 +1,8 @@
 """Generate lkww_tables.h: analysis window + sparse mel filterbank of the v2 log-mel front end.
 
-  uv run python client/esp32/tools/gen_tables.py > client/esp32/livekit_wakeword/src/lkww_tables.h
+  uv run python client/esp32/tools/gen_tables.py > client/esp32/sirena_wakeword/src/lkww_tables.h
 
-Must match `livekit.wakeword_train.nn.LogMel` (n_fft 512, right-aligned 400-sample Hann, hop 160,
+Must match `sirena.wakeword_train.nn.LogMel` (n_fft 512, right-aligned 400-sample Hann, hop 160,
 40 mels, librosa Slaney filters 40-7600 Hz).
 """
 

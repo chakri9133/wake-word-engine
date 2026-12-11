@@ -5,10 +5,10 @@ from pathlib import Path
 
 import numpy as np
 
-from livekit.wakeword import WakeWordModel
+from sirena.wakeword import WakeWordModel
 
 HERE = Path(__file__).parent
-model = WakeWordModel(models=[HERE.parents[2] / "models" / "hey_livekit.onnx"])
+model = WakeWordModel(models=[HERE.parents[2] / "models" / "hey_sirena.onnx"])
 
 with wave.open(str(HERE.parent / "tests" / "fixtures" / "positive.wav")) as w:
     audio = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16)  # 16 kHz mono

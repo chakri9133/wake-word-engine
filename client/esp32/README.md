@@ -1,15 +1,15 @@
 # ESP32
 
-On-device wake word detection for ESP32 chips: the `livekit_wakeword` ESP-IDF component runs the
+On-device wake word detection for ESP32 chips: the `sirena_wakeword` ESP-IDF component runs the
 micro models that [the trainer](../python/TRAINING.md) makes from a phrase (or the ones in the
 [release](../../README.md#models)):
 
 ```bash
-livekit-wakeword train --wakeword "hey livekit" --type micro    # on a GPU machine -> hey_livekit_micro.tflite
+sirena-wakeword train --wakeword "hey sirena" --type micro    # on a GPU machine -> hey_sirena_micro.tflite
 ```
 
 ```c
-#include "livekit_wakeword.h"
+#include "sirena_wakeword.h"
 
 static void on_wake(float score, void *ctx) { printf("wake word! %.2f\n", score); }
 
@@ -38,13 +38,11 @@ With the component manager, in your `main/idf_component.yml`:
 
 ```yaml
 dependencies:
-  livekit/livekit_wakeword:
-    git: https://github.com/livekit/livekit-wakeword.git
-    path: client/esp32/livekit_wakeword
-    version: v2.1.0  # a release tag (or a branch / commit)
+  sirena_wakeword:
+    path: client/esp32/sirena_wakeword
 ```
 
-Then set the model in `idf.py menuconfig` → **livekit-wakeword** → *Wake word model (.tflite) to
+Then set the model in `idf.py menuconfig` → **sirena-wakeword** → *Wake word model (.tflite) to
 embed* (relative to the project). `LKWW_DEFAULT_CONFIG()` uses it; to load a model another way,
 set `cfg.model` / `cfg.model_size`.
 
@@ -54,14 +52,12 @@ All audio is 16 kHz mono 16-bit. Pick the path that fits your hardware:
 
 | API | Use it for |
 |---|---|
-| `lkww_start_codec_dev()` | An `esp_codec_dev` record device: codec boards (`tempotian/codec_board`, `get_record_handle()`), BSPs, ES7210 / ES8311. The same device type the LiveKit ESP32 SDK records from. Multi-channel devices (TDM) work: set `channels`, `channel_mask` and `channel` (an index into the channels the mask keeps), the fields of the `esp_capture_audio_aec_src_cfg_t` you give the SDK. |
+| `lkww_start_codec_dev()` | An `esp_codec_dev` record device: codec boards (`tempotian/codec_board`, `get_record_handle()`), BSPs, ES7210 / ES8311. Multi-channel devices (TDM) work: set `channels`, `channel_mask` and `channel` (an index into the channels the mask keeps). |
 | `lkww_start_i2s()` | An I2S MEMS microphone (INMP441, ICS-43434, SPH0645) on three GPIOs. |
 | `lkww_feed()` | Audio you already capture (another driver, a network stream). It only copies into a 1 s ring buffer, and detection runs on the component's task, so it is safe from a capture callback. |
 | `lkww_process()` | Synchronous, from your own task. |
 
-Only one consumer can read an `esp_codec_dev` device. With the LiveKit SDK, listen while idle and
-call `lkww_stop()` (which closes the device) before joining a room; listen again when it ends, as
-[examples/livekit_agent](examples/livekit_agent) does.
+Only one consumer can read an `esp_codec_dev` device. Call `lkww_stop()` before another task opens that device.
 
 ## Detection
 
@@ -70,7 +66,7 @@ calibrated to about 0.5 false alarms per hour), at most once per `refractory_ms`
 short. `lkww_reset()` forgets the audio heard so far; `lkww_last_score()`, `lkww_last_step_us()`
 (must stay well under 80 000 µs) and `lkww_dropped_samples()` are for monitoring.
 
-## Configuration (menuconfig → livekit-wakeword)
+## Configuration (menuconfig → sirena-wakeword)
 
 | Option | Default | |
 |---|---|---|
@@ -83,12 +79,8 @@ short. `lkww_reset()` forgets the audio heard so far; `lkww_last_score()`, `lkww
 ## Examples
 
 - [examples/i2s_mic](examples/i2s_mic): an INMP441 on GPIO 4/5/6, prints detections and timing.
-- [examples/livekit_agent](examples/livekit_agent): on the wake word, join a LiveKit room and talk
-  to your agent; listen again when the session ends (LiveKit ESP32 SDK). ESP32-S3 boards through
-  `codec_board` (ESP32-S3-BOX-3 by default, ESP32-S3-Korvo-2 as `S3_Korvo_V2`) and the M5Stack Tab5
-  (`idf.py set-target esp32p4`).
 
-Both embed [`models/hey_livekit_micro.tflite`](../../models). Build with ESP-IDF 5.5 or later:
+It embeds [`models/hey_sirena_micro.tflite`](../../models). Build with ESP-IDF 5.5 or later:
 
 ```bash
 cd client/esp32/examples/i2s_mic
@@ -114,7 +106,7 @@ To start or reset a stream, zero the states, call `lkww_frontend_reset`, then ru
 #include "lkww_tflm.h"
 
 alignas(16) static uint8_t arena[160 * 1024];
-static LkwwDetector det(g_hey_livekit_micro_tflite, arena, sizeof(arena));
+static LkwwDetector det(g_hey_sirena_micro_tflite, arena, sizeof(arena));
 
 void on_audio_80ms(const int16_t* pcm /* 1280 samples */) {
   if (det.Process(pcm) > 0.5f) { /* wake word */ }

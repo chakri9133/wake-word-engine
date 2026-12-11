@@ -7,7 +7,7 @@ import numpy as np
 import pytest
 import torch
 
-from livekit.wakeword_train.micro import (
+from sirena.wakeword_train.micro import (
     MicroEncoder,
     StreamingMicro,
     export_micro,
@@ -82,7 +82,7 @@ def test_onnx_export_matches(det: torch.nn.Module, tmp_path: Path) -> None:
 
 
 def test_micro_runtime_matches_streaming_model(det: torch.nn.Module, tmp_path: Path) -> None:
-    from livekit.wakeword_train.micro import MicroRuntime
+    from sirena.wakeword_train.micro import MicroRuntime
 
     files = export_micro(det, tmp_path, "ww", tflite=False)
     rt = MicroRuntime(files["onnx"])
@@ -101,7 +101,7 @@ def test_micro_runtime_matches_streaming_model(det: torch.nn.Module, tmp_path: P
 
 def test_mel_params_live_in_the_model(det: torch.nn.Module, tmp_path: Path) -> None:
     """No sidecar file: the log-mel parameters travel inside the .onnx / .tflite."""
-    from livekit.wakeword_train.micro import MicroRuntime, embed_mel_params, read_mel_params
+    from sirena.wakeword_train.micro import MicroRuntime, embed_mel_params, read_mel_params
 
     files = export_micro(det, tmp_path, "ww", tflite=False)
     assert sorted(p.name for p in tmp_path.iterdir()) == ["ww_micro.onnx"]
@@ -110,7 +110,7 @@ def test_mel_params_live_in_the_model(det: torch.nn.Module, tmp_path: Path) -> N
     assert MicroRuntime(files["onnx"]).mel_params == pytest.approx(params)
 
     pytest.importorskip("ai_edge_litert")
-    shipped = Path(__file__).resolve().parents[4] / "models" / "hey_livekit_micro.tflite"
+    shipped = Path(__file__).resolve().parents[4] / "models" / "hey_sirena_micro.tflite"
     assert read_mel_params(shipped) == pytest.approx((1e-9, 9.0, 6.0))  # what the device reads
     again = tmp_path / "again.tflite"
     again.write_bytes(embed_mel_params(shipped.read_bytes(), (1e-6, 6.0, 4.0)))

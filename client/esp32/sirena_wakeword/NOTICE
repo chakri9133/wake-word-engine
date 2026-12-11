@@ -1,0 +1,11 @@
+sirena-wakeword
+Copyright 2025-2026 Sirena, Inc.
+
+Sirena Wake Word includes the pretrained encoders sirena-wakeword-encoder-standard and
+sirena-wakeword-encoder-micro, and the models built from them.
+
+The source code and the model weights (*.onnx, *.tflite, encoders.tar.gz) are licensed
+under the Apache License, Version 2.0. See LICENSE.
+
+The models were trained in part on synthetic speech. Sirena makes no representation
+about how suitable they are for any particular use; see LICENSE for the warranty disclaimer.

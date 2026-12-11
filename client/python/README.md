@@ -4,18 +4,18 @@ Streaming wake word detection with ONNX Runtime (Python 3.11+). Models come from
 [training](TRAINING.md) or the [release](../../README.md#models).
 
 ```bash
-uv add livekit-wakeword                          # detection only: numpy + onnxruntime
+uv add sirena-wakeword                          # detection only: numpy + onnxruntime
 # microphone listener: add the [listener] extra (needs portaudio: brew install portaudio / apt install portaudio19-dev)
 ```
 
 ```python
-from livekit.wakeword import WakeWordModel
+from sirena.wakeword import WakeWordModel
 
-model = WakeWordModel(models=["hey_livekit.onnx"])  # sample_rate=48000 etc.: resampled internally
+model = WakeWordModel(models=["hey_sirena.onnx"])  # sample_rate=48000 etc.: resampled internally
 
 # stream audio as it arrives: mono at sample_rate (default 16 kHz), int16 or float32, any chunk size
 scores = model.predict(audio_chunk)
-if scores["hey_livekit"] > 0.5:  # 0.5 is calibrated to about 0.5 false alarms per hour
+if scores["hey_sirena"] > 0.5:  # 0.5 is calibrated to about 0.5 false alarms per hour
     print("Wake word detected!")
     model.reset()  # start fresh after a detection
 
@@ -30,11 +30,11 @@ model step (about 1 ms on one CPU thread); the state carries over between calls.
 
 ```python
 import asyncio
-from livekit.wakeword import WakeWordListener, WakeWordModel
+from sirena.wakeword import WakeWordListener, WakeWordModel
 
 
 async def main():
-    model = WakeWordModel(models=["hey_livekit.onnx"])
+    model = WakeWordModel(models=["hey_sirena.onnx"])
     async with WakeWordListener(model, threshold=0.5, debounce=2.0) as listener:
         while True:
             detection = await listener.wait_for_detection()

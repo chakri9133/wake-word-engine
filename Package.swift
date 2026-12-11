@@ -3,10 +3,10 @@
 import PackageDescription
 
 let package = Package(
-    name: "LiveKitWakeWord",
+    name: "SirenaWakeWord",
     platforms: [.iOS(.v16), .macOS(.v14)],
     products: [
-        .library(name: "LiveKitWakeWord", targets: ["LiveKitWakeWord"]),
+        .library(name: "SirenaWakeWord", targets: ["SirenaWakeWord"]),
     ],
     dependencies: [
         .package(
@@ -16,16 +16,16 @@ let package = Package(
     ],
     targets: [
         .target(
-            name: "LiveKitWakeWord",
+            name: "SirenaWakeWord",
             dependencies: [
                 .product(name: "onnxruntime", package: "onnxruntime-swift-package-manager"),
             ],
-            path: "client/swift/Sources/LiveKitWakeWord"
+            path: "client/swift/Sources/SirenaWakeWord"
         ),
         .testTarget(
-            name: "LiveKitWakeWordTests",
-            dependencies: ["LiveKitWakeWord"],
-            path: "client/swift/Tests/LiveKitWakeWordTests"
+            name: "SirenaWakeWordTests",
+            dependencies: ["SirenaWakeWord"],
+            path: "client/swift/Tests/SirenaWakeWordTests"
         ),
     ]
 )
